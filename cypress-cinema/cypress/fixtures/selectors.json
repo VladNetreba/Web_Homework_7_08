@@ -1,0 +1,19 @@
+{
+  "admin": {
+    "email": "input[name=\"email\"]",
+    "password": "input[name=\"password\"]",
+    "loginButton": "input.login__button",
+    "hall": "button[data-hall-name=\"Зал 10\"]"
+  },
+  "client": {
+    "day": ".page-nav__day:not(.page-nav__day_today)",
+    "movieTitle": ".movie__title",
+    "movie": ".movie",
+    "hallTitle": ".movie-seances__hall-title",
+    "hall": ".movie-seances__hall",
+    "seanceTime": ".movie-seances__time",
+    "freeSeat": ".buying-scheme__chair_standart",
+    "selectedSeat": ".buying-scheme__chair_standart.buying-scheme__chair_selected",
+    "bookingButton": ".acceptin-button"
+  }
+}

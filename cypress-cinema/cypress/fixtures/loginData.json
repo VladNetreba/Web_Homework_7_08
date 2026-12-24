@@ -1,0 +1,10 @@
+{
+  "happyPath": {
+    "email": "qamid@qamid.ru",
+    "password": "qamid"
+  },
+  "sadPath": {
+    "email": "123@qamid.ru",
+    "password": "123"
+  }
+}

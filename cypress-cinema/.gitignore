@@ -1,0 +1,14 @@
+# Зависимости
+node_modules/
+
+# Cypress
+cypress/screenshots/
+cypress/videos/
+
+# Переменные окружения и секреты
+.env
+.env.*
+
+# Системные файлы
+.DS_Store
+Thumbs.db
