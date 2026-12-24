@@ -4,7 +4,10 @@ pipeline {
     stages {
         stage('Install dependencies') {
             steps {
-                bat 'where node && node -v && npm -v'
+                dir('cypress-cinema') {
+                    bat 'where node && node -v && npm -v'
+                    bat 'npm install'
+                }
             }
         }
 
@@ -12,12 +15,16 @@ pipeline {
             parallel {
                 stage('Admin - Chrome') {
                     steps {
-                        bat 'npm run cy:admin -- --browser chrome'
+                        dir('cypress-cinema') {
+                            bat 'npm run cy:admin -- --browser chrome'
+                        }
                     }
                 }
                 stage('Client - Chrome') {
                     steps {
-                        bat 'npm run cy:client -- --browser chrome'
+                        dir('cypress-cinema') {
+                            bat 'npm run cy:client -- --browser chrome'
+                        }
                     }
                 }
             }
@@ -27,12 +34,16 @@ pipeline {
             parallel {
                 stage('Admin - Edge') {
                     steps {
-                        bat 'npm run cy:admin -- --browser edge'
+                        dir('cypress-cinema') {
+                            bat 'npm run cy:admin -- --browser edge'
+                        }
                     }
                 }
                 stage('Client - Edge') {
                     steps {
-                        bat 'npm run cy:client -- --browser edge'
+                        dir('cypress-cinema') {
+                            bat 'npm run cy:client -- --browser edge'
+                        }
                     }
                 }
             }
@@ -42,12 +53,16 @@ pipeline {
             parallel {
                 stage('Admin - Electron') {
                     steps {
-                        bat 'npm run cy:admin -- --browser electron'
+                        dir('cypress-cinema') {
+                            bat 'npm run cy:admin -- --browser electron'
+                        }
                     }
                 }
                 stage('Client - Electron') {
                     steps {
-                        bat 'npm run cy:client -- --browser electron'
+                        dir('cypress-cinema') {
+                            bat 'npm run cy:client -- --browser electron'
+                        }
                     }
                 }
             }
