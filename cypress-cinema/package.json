@@ -4,12 +4,22 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "cypress run",
+    "test:cloud": "cypress run --record",
+
+    "cy:admin": "cypress run --spec \"cypress/e2e/admin/**/*.cy.js\"",
+    "cy:client": "cypress run --spec \"cypress/e2e/client/**/*.cy.js\"",
+
+    "cy:spec1": "cypress run --spec \"cypress/e2e/client/main-page.cy.js,cypress/e2e/admin/login.cy.js\" --record --group Spec1 --ci-build-id homework-7-8-run-1",
+    "cy:spec2": "cypress run --spec \"cypress/e2e/client/booking.cy.js\" --record --group Spec2 --ci-build-id homework-7-8-run-1",
+
+    "cy:parallel": "concurrently \"npm run cy:spec1\" \"npm run cy:spec2\""
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "devDependencies": {
+    "concurrently": "^10.1.0",
     "cypress": "^16.7.0"
   }
 }
