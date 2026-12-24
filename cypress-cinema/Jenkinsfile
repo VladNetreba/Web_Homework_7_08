@@ -31,20 +31,10 @@ pipeline {
         }
 
         stage('Tests in Edge') {
-            parallel {
-                stage('Admin - Edge') {
-                    steps {
-                        dir('cypress-cinema') {
-                            bat 'npm run cy:admin -- --browser edge'
-                        }
-                    }
-                }
-                stage('Client - Edge') {
-                    steps {
-                        dir('cypress-cinema') {
-                            bat 'npm run cy:client -- --browser edge'
-                        }
-                    }
+            steps {
+                dir('cypress-cinema') {
+                    bat 'npm run cy:admin -- --browser edge'
+                    bat 'npm run cy:client -- --browser edge'
                 }
             }
         }
