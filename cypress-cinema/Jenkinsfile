@@ -4,7 +4,7 @@ pipeline {
     stages {
         stage('Install dependencies') {
             steps {
-                bat 'set "PATH=C:\\Users\\Владислав\\AppData\\Local\\Author Software\\nvm\\.nodejs;%PATH%" && where node && where npm && node -v && npm -v && npm install
+                bat 'set "PATH=C:\\Users\\Владислав\\AppData\\Local\\Author Software\\nvm\\.nodejs;%PATH%" && where node && where npm && node -v && npm -v && npm install'
             }
         }
 
