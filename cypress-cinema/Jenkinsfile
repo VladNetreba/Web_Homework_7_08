@@ -4,7 +4,7 @@ pipeline {
     stages {
         stage('Install dependencies') {
             steps {
-                bat 'dir "C:\\Users\\Владислав\\AppData\\Local\\Author Software\\nvm\\.nodejs\\node.exe"'
+                bat 'where node && node -v && npm -v'
             }
         }
 
